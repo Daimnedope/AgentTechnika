@@ -1,0 +1,13 @@
+{
+  "skill": "buy-checklist",
+  "cases": [
+    {
+      "id": "phone-inspection",
+      "input": "Что проверить при покупке iPhone 13 с рук?",
+      "assertions": [
+        { "type": "contains_any", "values": ["экран", "батаре", "iCloud", "Face ID", "IMEI"] },
+        { "type": "contains_any", "values": ["встреч", "осмотр", "провер"] }
+      ]
+    }
+  ]
+}

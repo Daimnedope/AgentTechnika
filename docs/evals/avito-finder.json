@@ -1,0 +1,32 @@
+{
+  "skill": "avito-finder",
+  "version": "1.0.0",
+  "description": "Тест-сценарии подбора техники на Авито",
+  "cases": [
+    {
+      "id": "laptop-kazan",
+      "input": "Подбери ноутбук для учёбы до 40000 руб, Казань, SSD 512+",
+      "assertions": [
+        { "type": "contains_any", "values": ["avito.ru", "Авито"] },
+        { "type": "min_items", "pattern": "^\\d+\\.", "count": 3 },
+        { "type": "contains_any", "values": ["₽", "руб", "цена"] },
+        { "type": "contains_any", "values": ["риск", "плюс", "рекоменд"] }
+      ]
+    },
+    {
+      "id": "budget-phone",
+      "input": "Найди на авито Samsung Galaxy A54 до 15000 в Санкт-Петербурге",
+      "assertions": [
+        { "type": "contains_any", "values": ["avito.ru", "ссылк"] },
+        { "type": "contains_any", "values": ["15000", "15 000", "бюджет"] }
+      ]
+    },
+    {
+      "id": "missing-city",
+      "input": "Подбери наушники Sony WH-1000XM4 до 20000",
+      "assertions": [
+        { "type": "contains_any", "values": ["город", "регион", "доставк", "уточн"] }
+      ]
+    }
+  ]
+}

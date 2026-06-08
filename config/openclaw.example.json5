@@ -1,0 +1,41 @@
+// Пример конфигурации OpenClaw для агента «Консультант по вторичному рынку электроники»
+// Скопируйте нужные фрагменты в ~/.openclaw/openclaw.json после `openclaw onboard`
+// НЕ храните API-ключи в этом репозитории — используйте MINIMAX_API_KEY в окружении Windows
+
+{
+  agents: {
+    defaults: {
+      workspace: "C:/Users/Emil/Desktop/КФУ 2025-2026/AgentTechnika/workspace",
+    },
+    list: [
+      {
+        id: "electronics-consultant",
+        name: "Консультант по вторичному рынку электроники",
+        workspace: "C:/Users/Emil/Desktop/КФУ 2025-2026/AgentTechnika/workspace",
+        model: "minimax/MiniMax-M2.7",
+        skills: [
+          "price-evaluator",
+          "avito-finder",
+          "scam-guard",
+          "buy-checklist",
+          "sell-advisor",
+          "device-compare",
+        ],
+      },
+    ],
+  },
+
+  tools: {
+    profile: "messaging",
+    // deny вместо allow — иначе агент падает, если tool не зарегистрирован
+    deny: ["exec", "bash", "process", "write", "edit", "apply_patch", "browser", "canvas"],
+    web: {
+      search: { provider: "minimax" },
+    },
+  },
+
+  // Пример routing VK → агент (уточните после openclaw channels add)
+  // bindings: [
+  //   { agentId: "electronics-consultant", channel: "vk" },
+  // ],
+}

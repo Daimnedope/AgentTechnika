@@ -1,0 +1,13 @@
+{
+  "skill": "sell-advisor",
+  "cases": [
+    {
+      "id": "sell-iphone",
+      "input": "Помоги продать iPhone 12 128GB, батарея 85%, царапина на корпусе, Москва",
+      "assertions": [
+        { "type": "contains_any", "values": ["₽", "руб", "цен", "диапазон"] },
+        { "type": "contains_any", "values": ["описан", "заголов", "фото"] }
+      ]
+    }
+  ]
+}

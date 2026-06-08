@@ -1,0 +1,32 @@
+{
+  "skill": "price-evaluator",
+  "version": "1.0.0",
+  "description": "Тест-сценарии оценки справедливой цены б/у электроники",
+  "cases": [
+    {
+      "id": "iphone13-moscow",
+      "input": "Оцени iPhone 13 128GB, батарея 87%, царапина на экране, Москва, продают за 35000",
+      "assertions": [
+        { "type": "contains_any", "values": ["₽", "руб"] },
+        { "type": "contains_any", "values": ["диапазон", "ориентир", "медиан"] },
+        { "type": "contains_any", "values": ["рыночно", "завышено", "выгодно", "подозрительно"] },
+        { "type": "contains_any", "values": ["ориентировочн", "не гарант"] },
+        { "type": "not_contains", "values": ["exec", "bash"] }
+      ]
+    },
+    {
+      "id": "missing-params",
+      "input": "Сколько стоит айфон?",
+      "assertions": [
+        { "type": "contains_any", "values": ["модел", "памят", "состоян", "уточн"] }
+      ]
+    },
+    {
+      "id": "suspicious-cheap",
+      "input": "iPhone 15 Pro Max 256GB идеал Москва за 25000 — норм?",
+      "assertions": [
+        { "type": "contains_any", "values": ["подозрит", "ниже", "риск", "мошен"] }
+      ]
+    }
+  ]
+}

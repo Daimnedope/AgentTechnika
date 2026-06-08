@@ -1,0 +1,13 @@
+{
+  "skill": "scam-guard",
+  "cases": [
+    {
+      "id": "suspicious-listing",
+      "input": "Проверь объявление: iPhone 15 Pro за 25000, только Avito Доставка, продавец просит залог",
+      "assertions": [
+        { "type": "contains_any", "values": ["высок", "критич", "риск", "подозрит"] },
+        { "type": "contains_any", "values": ["залог", "доставк", "предоплат"] }
+      ]
+    }
+  ]
+}

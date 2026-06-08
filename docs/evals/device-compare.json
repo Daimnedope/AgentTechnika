@@ -1,0 +1,13 @@
+{
+  "skill": "device-compare",
+  "cases": [
+    {
+      "id": "iphone-vs-samsung",
+      "input": "Что лучше б/у: iPhone 13 или Samsung Galaxy S21 до 35000 в Казани?",
+      "assertions": [
+        { "type": "contains_any", "values": ["iPhone", "Samsung", "S21"] },
+        { "type": "contains_any", "values": ["рекоменд", "лучше", "подойд"] }
+      ]
+    }
+  ]
+}
